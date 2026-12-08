@@ -1,0 +1,623 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "7864622564c38883",
+        "type": "mqtt-broker",
+        "name": "mosquitto",
+        "broker": "mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "4a0710a8b531ceea",
+        "type": "ui_tab",
+        "name": "Bor Pince Monitoring",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "cd24c2fb58071049",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "2c61df0155e91ce6",
+        "type": "ui_group",
+        "name": "Bor Pince",
+        "tab": "4a0710a8b531ceea",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "2ba01c8a88b86362",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "pince/szenzor1/homerseklet",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "7864622564c38883",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 380,
+        "y": 260,
+        "wires": [
+            [
+                "48776fd0e31770c4"
+            ]
+        ]
+    },
+    {
+        "id": "18f37278793a0b55",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "pince/szenzor1/paratartalom",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "7864622564c38883",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 380,
+        "y": 320,
+        "wires": [
+            [
+                "4049914304b8f7a2"
+            ]
+        ]
+    },
+    {
+        "id": "4049914304b8f7a2",
+        "type": "json",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": true,
+        "x": 750,
+        "y": 320,
+        "wires": [
+            [
+                "d5127283e2b4cb6d"
+            ]
+        ]
+    },
+    {
+        "id": "48776fd0e31770c4",
+        "type": "json",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": true,
+        "x": 750,
+        "y": 260,
+        "wires": [
+            [
+                "458f35533a43adbe"
+            ]
+        ]
+    },
+    {
+        "id": "458f35533a43adbe",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Hőmérséklet kinyerés",
+        "func": "// Ha objektum, akkor value\nif (typeof msg.payload === 'object' && msg.payload !== null) {\n    msg.payload = msg.payload.value;\n} else if (typeof msg.payload === 'string') {\n    try {\n        var parsed = JSON.parse(msg.payload);\n        msg.payload = parsed.value;\n    } catch (e) {\n        node.warn(\"JSON parse hiba: \" + e.message);\n        msg.payload = 0;\n    }\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 260,
+        "wires": [
+            [
+                "69a6d86314da972e",
+                "6f1a9df909b543e1",
+                "d749c4e4ec3c3d75"
+            ]
+        ]
+    },
+    {
+        "id": "d5127283e2b4cb6d",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Páratartalom kinyerés",
+        "func": "// Ha objektum, akkor value\nif (typeof msg.payload === 'object' && msg.payload !== null) {\n    msg.payload = msg.payload.value;\n} else if (typeof msg.payload === 'string') {\n    try {\n        var parsed = JSON.parse(msg.payload);\n        msg.payload = parsed.value;\n    } catch (e) {\n        node.warn(\"JSON parse hiba: \" + e.message);\n        msg.payload = 0;\n    }\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 320,
+        "wires": [
+            [
+                "be5880296e47d573",
+                "2ac30e2e18c94aa0",
+                "607e1e4ebc32077e"
+            ]
+        ]
+    },
+    {
+        "id": "69a6d86314da972e",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "Hőmérséklet debug",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1190,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "be5880296e47d573",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "Páratartalom debug",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1190,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "6f1a9df909b543e1",
+        "type": "ui_gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "2c61df0155e91ce6",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Hőmérséklet",
+        "label": "°C",
+        "format": "",
+        "min": "10",
+        "max": "20",
+        "colors": [
+            "#000dff",
+            "#2bff00",
+            "#ff0000"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1190,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "2ac30e2e18c94aa0",
+        "type": "ui_gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "2c61df0155e91ce6",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Páratartalom",
+        "label": "%",
+        "format": "{{value}}",
+        "min": "50",
+        "max": "100",
+        "colors": [
+            "#ff0000",
+            "#00ff00",
+            "#ff0000"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1230,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "d749c4e4ec3c3d75",
+        "type": "ui_chart",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "2c61df0155e91ce6",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "label": "Hőmérséklet",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "10",
+        "ymax": "20",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1450,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "607e1e4ebc32077e",
+        "type": "ui_chart",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "2c61df0155e91ce6",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "label": "Páratartalom",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "50",
+        "ymax": "100",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1470,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a1c0000000000001",
+        "type": "ui_group",
+        "name": "Riasztások",
+        "tab": "4a0710a8b531ceea",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "a1c0000000000002",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "riasztás",
+        "topic": "pince/szenzor1/riasztas",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "7864622564c38883",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 380,
+        "y": 440,
+        "wires": [
+            [
+                "a1c0000000000003",
+                "a1c0000000000007"
+            ]
+        ]
+    },
+    {
+        "id": "a1c0000000000003",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Riasztás formázás",
+        "func": "// Riasztás üzenet feldolgozása a subscribertől\nvar r = msg.payload;\nif (typeof r === 'string') { try { r = JSON.parse(r); } catch (e) { return null; } }\nvar ido = (r.timestamp || '').replace('T', ' ').substring(0, 19);\nvar szoveg = ido + ' – ' + r.uzenet;\n\n// 1. kimenet: utolsó riasztás szövege\nvar m1 = { payload: szoveg };\n// 2. kimenet: szenzor állapot (timeout figyelés)\nvar m2 = null;\nif (r.tipus === 'timeout') m2 = { payload: '⚠ NEM KÜLD ADATOT' };\nelse if (r.tipus === 'timeout_vege') m2 = { payload: 'OK' };\n// 3. kimenet: felugró értesítés (toast)\nvar m3 = { payload: r.uzenet, topic: 'Riasztás: ' + r.tipus };\nreturn [m1, m2, m3];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 440,
+        "wires": [
+            [
+                "a1c0000000000004"
+            ],
+            [
+                "a1c0000000000005"
+            ],
+            [
+                "a1c0000000000006"
+            ]
+        ]
+    },
+    {
+        "id": "a1c0000000000004",
+        "type": "ui_text",
+        "z": "f6f2187d.f17ca8",
+        "group": "a1c0000000000001",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Utolsó riasztás",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 880,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "a1c0000000000005",
+        "type": "ui_text",
+        "z": "f6f2187d.f17ca8",
+        "group": "a1c0000000000001",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Szenzor állapot",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 880,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "a1c0000000000006",
+        "type": "ui_toast",
+        "z": "f6f2187d.f17ca8",
+        "position": "top right",
+        "displayTime": "5",
+        "highlight": "red",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "Riasztás értesítés",
+        "x": 890,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "a1c0000000000007",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "Riasztás debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 620,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "a1c0000000000008",
+        "type": "comment",
+        "z": "f6f2187d.f17ca8",
+        "name": "Adatút: MQTT (pince/szenzor1/#) → JSON → érték kinyerés → gauge/chart; riasztások a subscribertől (pince/szenzor1/riasztas)",
+        "info": "",
+        "x": 520,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "a1c0000000000009",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "Kezdőállapot",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "OK (várakozás adatra)",
+        "payloadType": "str",
+        "x": 640,
+        "y": 560,
+        "wires": [
+            [
+                "a1c0000000000005"
+            ]
+        ]
+    }
+]

@@ -1,0 +1,133 @@
+{
+  "futtatas": "2026-12-08T09:36:54",
+  "tesztek": [
+    {
+      "id": "TC-01",
+      "nev": "Normál működés (mintavétel)",
+      "elvart": "5 s-enként új mérés",
+      "mert": "12 mérés 60 s alatt, periódus átlag 5.000 s (szórás 2.2 ms), kihagyott sorszám: 0",
+      "eredmeny": "MEGFELELT",
+      "reszletek": {
+        "meresek": 12,
+        "periodus_atlag_s": 5.000219908627597,
+        "periodus_szoras_s": 0.002213088057569952,
+        "periodus_min_s": 4.9955549240112305,
+        "periodus_max_s": 5.002327919006348,
+        "kihagyott_seq": 0
+      }
+    },
+    {
+      "id": "TC-08",
+      "nev": "Broker újraindítás",
+      "elvart": "automatikus újracsatlakozás, folytatás",
+      "mert": "broker restart 1.0 s, első új mérés a DB-ben 10.8 s után; kiesett mérések: 0 (seq [])",
+      "eredmeny": "MEGFELELT",
+      "reszletek": {
+        "restart_s": 0.9868459701538086,
+        "helyreallas_s": 10.809551477432251,
+        "kiesett_meresek": []
+      }
+    },
+    {
+      "id": "TC-02",
+      "nev": "Hőmérséklet küszöbérték-riasztás",
+      "elvart": "riasztás, ha T > 16 °C",
+      "mert": "'homerseklet' riasztás 87.0 ms alatt (MQTT + DB): Hőmérséklet riasztás: 17.2°C (határ: 14.0-16.0)",
+      "eredmeny": "MEGFELELT",
+      "reszletek": {
+        "reakcioido_ms": 86.98534965515137,
+        "uzenet": "Hőmérséklet riasztás: 17.2°C (határ: 14.0-16.0)"
+      }
+    },
+    {
+      "id": "TC-03",
+      "nev": "Páratartalom küszöbérték-riasztás",
+      "elvart": "riasztás, ha RH < 70 %",
+      "mert": "'paratartalom' riasztás 86.0 ms alatt (MQTT + DB): Páratartalom riasztás: 65.0% (határ: 70.0-80.0)",
+      "eredmeny": "MEGFELELT",
+      "reszletek": {
+        "reakcioido_ms": 86.03763580322266,
+        "uzenet": "Páratartalom riasztás: 65.0% (határ: 70.0-80.0)"
+      }
+    },
+    {
+      "id": "TC-05",
+      "nev": "Kiugró érték (szenzorhiba)",
+      "elvart": "anomália detektálva 99 °C-nál",
+      "mert": "'kiugro_ertek' riasztás 87.8 ms alatt (MQTT + DB): Valószerűtlen mérés (szenzorhiba?): T=99.0°C, RH=75.0%",
+      "eredmeny": "MEGFELELT",
+      "reszletek": {
+        "reakcioido_ms": 87.76998519897461,
+        "uzenet": "Valószerűtlen mérés (szenzorhiba?): T=99.0°C, RH=75.0%"
+      }
+    },
+    {
+      "id": "TC-04",
+      "nev": "Szenzor elhallgatás (timeout)",
+      "elvart": "timeout riasztás 10 s után, helyreállás jelzése",
+      "mert": "timeout riasztás 10.41 s csend után; helyreállás jelzés 36.0 ms alatt",
+      "eredmeny": "MEGFELELT",
+      "reszletek": {
+        "timeout_utan_s": 10.40760087966919,
+        "uzenet": "A szenzor 10.4 s óta nem küldött adatot (határ: 10 s)",
+        "helyreallas_ms": 35.95781326293945
+      }
+    },
+    {
+      "id": "TC-07",
+      "nev": "Adatvesztés (QoS 1)",
+      "elvart": "100/100 mérés megérkezik",
+      "mert": "100/100 megérkezett (0.0% veszteség), küldési idő 5.3 s, 20 mérés/s",
+      "eredmeny": "MEGFELELT",
+      "reszletek": {
+        "kuldott": 100,
+        "megerkezett": 100
+      }
+    },
+    {
+      "id": "TC-06",
+      "nev": "Késleltetés mérés",
+      "elvart": "< 2000 ms (NFR-02)",
+      "mert": "n=112, átlag 5.3 ms, medián 5.5 ms, p95 10.8 ms, max 28.4 ms",
+      "eredmeny": "MEGFELELT",
+      "reszletek": {
+        "minta": 112,
+        "min_ms": 0.33545494079589844,
+        "atlag_ms": 5.311267716544015,
+        "median_ms": 5.497455596923828,
+        "p95_ms": 10.800647735595705,
+        "p99_ms": 26.43556118011475,
+        "max_ms": 28.44381332397461,
+        "normal_uzem_atlag_ms": 2.1710991859436035,
+        "terheleses_atlag_ms": 5.6880879402160645
+      }
+    }
+  ],
+  "adat_statisztika": {
+    "meresek_szama": 11471,
+    "elso": "2026-10-12T10:22:48.031692",
+    "utolso": "2026-12-08T09:38:58.433166",
+    "homerseklet": {
+      "atlag": 15.266879958155348,
+      "szoras": 0.46012887349077747,
+      "min": 14.5,
+      "max": 18.4
+    },
+    "paratartalom": {
+      "atlag": 75.58322116641966,
+      "szoras": 1.129260988006827,
+      "min": 68.94,
+      "max": 77.9
+    },
+    "homerseklet_kivul_arany": 0.045506058756865135,
+    "paratartalom_kivul_arany": 0.00226658530206608,
+    "riasztasok_tipusonkent": {
+      "anomalia": 268,
+      "homerseklet": 523,
+      "kiugro_ertek": 1,
+      "paratartalom": 27,
+      "timeout": 1,
+      "timeout_vege": 1
+    }
+  }
+}

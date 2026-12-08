@@ -20,32 +20,38 @@ from szimulator import PinceSzimulator
 MQTT_BROKER = os.getenv("MQTT_BROKER", "localhost")
 MQTT_PORT = int(os.getenv("MQTT_PORT", 1883))
 TOPIC_BASE = "pince/szenzor1"
-PUBLISH_INTERVAL = 5  # másodperc
+PUBLISH_INTERVAL = float(os.getenv("PUBLISH_INTERVAL", 5))  # másodperc
 
 
 def main():
     print(f"[PUBLISHER] Csatlakozás: {MQTT_BROKER}:{MQTT_PORT}")
 
     # MQTT kliens létrehozása
-    client = mqtt.Client(client_id="bor-publisher")
+    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="bor-publisher")
+    client.reconnect_delay_set(min_delay=1, max_delay=5)
 
-    # Csatlakozás
-    try:
-        client.connect(MQTT_BROKER, MQTT_PORT, 60)
-        print("[PUBLISHER] Csatlakozva!")
-    except Exception as e:
-        print(f"[PUBLISHER] Hiba a csatlakozáskor: {e}")
-        sys.exit(1)
+    # Csatlakozás (a broker lehet, hogy még indul: újrapróbálkozunk)
+    while True:
+        try:
+            client.connect(MQTT_BROKER, MQTT_PORT, 60)
+            print("[PUBLISHER] Csatlakozva!")
+            break
+        except Exception as e:
+            print(f"[PUBLISHER] Broker nem érhető el ({e}), újrapróbálás 2 s múlva")
+            time.sleep(2)
 
     client.loop_start()
 
     # Szimulátor
     szim = PinceSzimulator()
+    seq = 0
 
     try:
         while True:
             # Mérés generálása
             adat = szim.meres()
+            seq += 1
+            sent_epoch = time.time()  # késleltetésméréshez
 
             # Hőmérséklet publikálása
             client.publish(
@@ -54,6 +60,8 @@ def main():
                     "value": adat["homerseklet"],
                     "unit": "C",
                     "timestamp": adat["timestamp"],
+                    "seq": seq,
+                    "sent_epoch": sent_epoch,
                 }),
                 qos=1,
             )
@@ -65,6 +73,8 @@ def main():
                     "value": adat["paratartalom"],
                     "unit": "%RH",
                     "timestamp": adat["timestamp"],
+                    "seq": seq,
+                    "sent_epoch": sent_epoch,
                 }),
                 qos=1,
             )

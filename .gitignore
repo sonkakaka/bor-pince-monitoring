@@ -33,3 +33,7 @@ grafana_data/
 # Mosquitto
 mosquitto/data/
 mosquitto/log/
+# Node-RED futás közben generált fájlok
+nodered/.flows.json.backup
+nodered/flows_cred.json
+nodered/.flows_cred.json.backup
